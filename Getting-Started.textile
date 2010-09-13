@@ -2,4 +2,4 @@ Note: JS Bin currently expects to be run from "/"; i.e., "http://jsbin.example.c
 # Create a MySQL user and database.
 # Import the SQL files in <a href="http://github.com/remy/jsbin/blob/master/lib/sql/">/lib/sql/</a>.
 # Modify contents of config.php to match the MySQL information and tweak offline detection based on something unique about your dev environment (Mac users can leave as is - it searches for /Users/ directory).
-# ???
+# Run @php -f phpMake@ from the command line
