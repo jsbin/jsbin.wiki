@@ -19,5 +19,5 @@
   KEY `spam` (`created`,`last_viewed`)
 );</code></pre>
 # Then run the revision db change - contained in <a href="http://github.com/remy/jsbin/blob/master/lib/sql/revisions.sql">/lib/sql/revisions.sql</a>
-# Modify contents of config.php to match the MySQL information.
+# Modify contents of config.php to match the MySQL information and tweak offline detection based on something unique about your dev environment (Mac users can leave as is - it searches for /Users/ directory).
 # ???
