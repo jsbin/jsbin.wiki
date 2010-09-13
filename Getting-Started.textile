@@ -1,5 +1,5 @@
 # Create a MySQL user and database.
-# Execute the following SQL query:
+# Execute the following SQL query contained in <a href="http://github.com/remy/jsbin/blob/master/lib/sql/jsbin.sql">/lib/sql/jsbin.sql</a>:
 <pre><code>CREATE TABLE `sandbox` (
   `id` int(11) NOT NULL auto_increment,
   `javascript` text,
@@ -18,5 +18,6 @@
   KEY `streaming_key` (`streaming_key`),
   KEY `spam` (`created`,`last_viewed`)
 );</code></pre>
+# Then run the revision db change - contained in <a href="http://github.com/remy/jsbin/blob/master/lib/sql/revisions.sql">/lib/sql/revisions.sql</a>
 # Modify contents of config.php to match the MySQL information.
 # ???
