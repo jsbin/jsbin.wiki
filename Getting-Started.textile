@@ -1,24 +1,5 @@
 Note: JS Bin currently expects to be run from "/"; i.e., "http://jsbin.example.com/" or "http://jsbin/" as opposed to "http://example.com/jsbin" or "http://localhost/jsbin".
 # Create a MySQL user and database.
-# Execute the following SQL query contained in <a href="http://github.com/remy/jsbin/blob/master/lib/sql/jsbin.sql">/lib/sql/jsbin.sql</a>:
-<pre><code>CREATE TABLE `sandbox` (
-  `id` int(11) NOT NULL auto_increment,
-  `javascript` text,
-  `html` text,
-  `created` datetime default NULL,
-  `last_viewed` datetime default NULL,
-  `url` char(255) default NULL,
-  `streaming` char(1) default 'n',
-  `streaming_key` char(32) NOT NULL,
-  `streaming_read_key` char(32) NOT NULL,
-  `active_tab` varchar(10) NOT NULL,
-  `active_cursor` int(11) NOT NULL,
-  PRIMARY KEY  (`id`),
-  KEY `viewed` (`last_viewed`),
-  KEY `url` (`url`),
-  KEY `streaming_key` (`streaming_key`),
-  KEY `spam` (`created`,`last_viewed`)
-);</code></pre>
-# Then run the revision db change - contained in <a href="http://github.com/remy/jsbin/blob/master/lib/sql/revisions.sql">/lib/sql/revisions.sql</a>
+# Import the SQL files in <a href="http://github.com/remy/jsbin/blob/master/lib/sql/">/lib/sql/</a>.
 # Modify contents of config.php to match the MySQL information and tweak offline detection based on something unique about your dev environment (Mac users can leave as is - it searches for /Users/ directory).
 # ???
