@@ -1,3 +1,4 @@
+Note: JS Bin currently expects to be run from "/"; i.e., "http://jsbin.example.com/" or "http://jsbin/" as opposed to "http://example.com/jsbin" or "http://localhost/jsbin".
 # Create a MySQL user and database.
 # Execute the following SQL query contained in <a href="http://github.com/remy/jsbin/blob/master/lib/sql/jsbin.sql">/lib/sql/jsbin.sql</a>:
 <pre><code>CREATE TABLE `sandbox` (
