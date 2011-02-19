@@ -28,3 +28,9 @@ define('DB_HOST', 'localhost');```
 7. Change the HOST definition in <your-jsbin-folder>/config.php to point to your local server. e.g., 
 
 ```define('HOST', 'http://localhost:8888');```
+
+8. Run make to build the basefile (required for both dev and online):
+
+```make```
+
+That should be it!
