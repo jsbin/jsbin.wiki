@@ -1,3 +1,0 @@
-Welcome to the jsbin wiki!
-
-After downloading the code, follow the instructions in [[Getting Started]].
