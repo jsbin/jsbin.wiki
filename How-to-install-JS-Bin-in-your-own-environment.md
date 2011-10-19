@@ -51,7 +51,7 @@ If your version of JS Bin runs from a subdirectory, like http://localhost:8888/j
     
 (Note that the trailing slash is important.)
 
-**Important for subdirectory hosting:** If you are running in a subdirectory, you must also change the `.htaccess` file. Change the `RewriteBase` to (where ):
+**Important for subdirectory hosting:** If you are running in a subdirectory, you must also change the `.htaccess` file. Change the `RewriteBase` to include:
 
     RewriteBase /<your-jsbin-folder>/
 
