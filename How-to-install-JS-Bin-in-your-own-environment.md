@@ -55,6 +55,11 @@ If your version of JS Bin runs from a subdirectory, like http://localhost:8888/j
 
     RewriteBase /<your-jsbin-folder>/
 
+### 4.4 Online environment
+If you install jsbin not only on your localhost, you should look for the correct path to your folder on the server, not in the browser-adress. You can change the OFFLINE-rule from above accordingly:
+
+    define('ONLINE', is_dir('/path/to/your/website/jsbin/')); 
+
 ## Step 5 (optional) Build
 
 If you are not running in `OFFLINE` mode, and you want to use a pre-built jsbin.js file, you need to build the script for first time use (and re-build if any subsequent changes are made):
