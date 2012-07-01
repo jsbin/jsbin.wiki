@@ -55,7 +55,11 @@ If your version of JS Bin runs from a subdirectory, like http://localhost:8888/j
 
     RewriteBase /<your-jsbin-folder>/
 
-You also have to change the ajax url in js/chrome/beta.js from '/sethome' to '/<your-jsbin-folder>/sethome'. Otherwise, jsbin.home('user', 'password') will not work.
+You also have to change the ajax url in js/chrome/beta.js to
+
+    '/<your-jsbin-folder>/sethome'
+
+Otherwise, jsbin.home('user', 'password') will not work.
 
 ### 4.4 Online environment
 If you install jsbin not only on your localhost, you should look for the correct path to your folder on the server, not in the browser-adress. You can change the OFFLINE-rule from above accordingly:
