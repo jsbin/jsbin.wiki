@@ -1,0 +1,1 @@
+For setting up JS Bin, see [Running your own jsbin](/remy/jsbin/blob/master/docs/running-your-own-jsbin.md)
