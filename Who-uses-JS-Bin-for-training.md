@@ -1,3 +1,4 @@
 Please add your company and/or training course if you use JS Bin during that training. Please also indicate whether you have your own installation of JS Bin (otherwise we'll assume you use the public site).
 
 * [Left Logic](http://leftlogic.com/training) - Mobile & HTML5 training
+* [The Node Firm](http://thenodefirm.com) - JavaScript Intro training
