@@ -1,4 +1,4 @@
-This is a working document, and just the start. I'd like to see contribution from jsfiddle, codepen, dabblet and the like too as I think it'll help others, and probably help harden our own applications.
+This is a working document, and just the start. I'd like to see contribution from jsfiddle, codepen, dabblet and the like too as I think it'll help others, and probably help harden our own applications (I'd also be open to moving this doc out of jsbin's wiki in favour of "neutral land").
 
 For now, here's a brain dump of items I'd like to flesh out (and more to come):
 
