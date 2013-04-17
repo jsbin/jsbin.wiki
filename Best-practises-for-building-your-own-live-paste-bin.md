@@ -53,6 +53,8 @@ jsbin, codepen and jsfiddle use [CodeMirror](http://codemirror.net].
 
 I've seen [Ace](http://ajaxorg.github.io/ace/) being used (but forget where). Personally, I don't use Ace in jsbin because I want to support older versions of IE.
 
+Dabblet's Lea Verou wrote her own editor, which gives Dabblet a nice different feel from the others, but also allows it to have smart inline previewers (like [hovering over gradients](http://dribbble.com/shots/346247-Mystery-upcoming-project-UI-detail-CSS-gradient-preview) shows the visual value).
+
 ## Don't forget your mobile users
 
 For jsbin, I [disable a lot of CodeMirror](https://github.com/remy/jsbin/blob/master/public/js/editors/mobileCodeMirror.js)'s functionality when the user visits using a mobile device (UA sniffed - which is bad I know).
@@ -98,3 +100,9 @@ delete CodeMirror.keyMap['default']['Cmd-W'];
 delete CodeMirror.keyMap['default']['Cmd-J'];
 delete CodeMirror.keyMap['default']['Cmd-R'];
 ```
+
+## Log in method
+
+Consider your audience. It's likely they're programmers, so github auth seems like a very sensible idea (dabblet and codepen make use of this, jsbin has it on the roadmap).
+
+For jsbin it is important that github (or twitter) wasn't a prerequisite to allow for school students to easily log in.
