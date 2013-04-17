@@ -1,5 +1,7 @@
 This is a working document, and just the start. I'd like to see contribution from jsfiddle, codepen, dabblet and the like too as I think it'll help others, and probably help harden our own applications (I'd also be open to moving this doc out of jsbin's wiki in favour of "neutral land").
 
+If you have a question, add it to the bottom of the wiki and I'll try to answer (or get an answer).
+
 For now, here's a brain dump of items I'd like to flesh out (and more to come):
 
 ## XSS from dynamically generated iframe to top level application
@@ -106,3 +108,11 @@ delete CodeMirror.keyMap['default']['Cmd-R'];
 Consider your audience. It's likely they're programmers, so github auth seems like a very sensible idea (dabblet and codepen make use of this, jsbin has it on the roadmap).
 
 For jsbin it is important that github (or twitter) wasn't a prerequisite to allow for school students to easily log in.
+
+# Developer questions
+
+## Should the iframe get destroyed every time?
+
+Dabblet: reapplies the HTML each time (which could cause artefacts, but is rare) [source](https://twitter.com/dabblet/status/324516899935371264)
+
+jsbin: creates a second iframe under the existing one, and once rendered, removes the first iframe (like a buffering of iframes). The reason the iframe is destroyed is to ensure the JavaScript is removed from memory - ie. a while loop could be killing the browser.
