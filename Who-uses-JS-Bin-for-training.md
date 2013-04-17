@@ -3,3 +3,4 @@ Please add your company and/or training course if you use JS Bin during that tra
 * [Left Logic](http://leftlogic.com/training) - Mobile & HTML5 training
 * [The Node Firm](http://thenodefirm.com) - JavaScript Intro training
 * [Freeformers](http://freeformers.com) - HTML/ CSS/ Javascript/ APIs / Bootstrap & more!
+* [Jim Webb](http://snacksize.com) - HTML & CSS training
