@@ -8,7 +8,7 @@ For now, here's a brain dump of items I'd like to flesh out (and more to come):
 * Currently jsbin is vulnerable to this kind of scripting.
 * CodePen get around this with two iframes (I think explained in issue [#555](https://github.com/remy/jsbin/issues/555)).
 
-## Dynamic generated iframe need blocking code removed
+## Live dynamic generated iframe needs blocking code removed
 
 Remove the following from the JavaScript:
 
