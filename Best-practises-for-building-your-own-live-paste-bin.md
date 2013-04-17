@@ -28,7 +28,7 @@ This is a snippet used where `win` is the `iframe.contentWindow`. If the window 
 
 However, if the user *clicks* on the iframe, it should focus - so we listen for mousedown, and if that has fired first, we let the focus happen.
 
-```
+```javascript
 var click = false;
 win.onmousedown = function () {
   click = true;
@@ -91,7 +91,7 @@ However, it's bad practise to override native browser functionality like new tab
 
 jsbin has a ban list based on Rodney Rehn's blog post on [reclaiming your keyboard shortcuts](http://blog.rodneyrehm.de/archives/23-Reclaim-Your-Keyboard-Shortcuts-in-Firefox.html). Since jsbin uses CodeMirror, it nukes those untouchable keyboard shortcuts with the following:
 
-```
+```javascript
 delete CodeMirror.keyMap['default']['Cmd-L'];
 delete CodeMirror.keyMap['default']['Cmd-T'];
 delete CodeMirror.keyMap['default']['Cmd-W'];
