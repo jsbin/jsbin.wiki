@@ -1,0 +1,100 @@
+This is a working document, and just the start. I'd like to see contribution from jsfiddle, codepen, dabblet and the like too as I think it'll help others, and probably help harden our own applications.
+
+For now, here's a brain dump of items I'd like to flesh out (and more to come):
+
+## XSS from dynamically generated iframe to top level application
+
+* jsfiddle get around this by having the server deliver their iframe.
+* Currently jsbin is vulnerable to this kind of scripting.
+* CodePen get around this with two iframes (I think explained in issue [#555](https://github.com/remy/jsbin/issues/555)).
+
+## Dynamic generated iframe need blocking code removed
+
+Remove the following from the JavaScript:
+
+- alert
+- prompt
+- confirm
+- print
+- open
+
+jsbin tops and tails the user's code by setting these functions to `noop` and then once the document has rendered, it [restores them](https://github.com/remy/jsbin/blob/master/public/js/render/live.js#L5).
+
+This allows alerts to run during run-time of the iframe, but not during live rendering, which allows the user to keep typing.
+
+## Keep focus on editor during live rendering
+
+This is a snippet used where `win` is the `iframe.contentWindow`. If the window receives focus that isn't from the mouse (i.e. because of an autofocusing element or JavaScript), then the window cancels the event. This is important as it leaves the user's focus on the editor as they're coding and allows the iframe to keep refreshing in real-time.
+
+However, if the user *clicks* on the iframe, it should focus - so we listen for mousedown, and if that has fired first, we let the focus happen.
+
+```
+var click = false;
+win.onmousedown = function () {
+  click = true;
+  setTimeout(function () {
+    click = false;
+  }, 10);
+};
+win.onfocus = function (event) {
+  // allow the iframe to be clicked to create a fake focus
+  if (click) {
+    $('#live').focus();
+    // also close any open dropdowns
+    closedropdown();
+  }
+  return false;
+};
+```
+
+## Powerful editor
+
+jsbin, codepen and jsfiddle use [CodeMirror](http://codemirror.net]. 
+
+I've seen [Ace](http://ajaxorg.github.io/ace/) being used (but forget where). Personally, I don't use Ace in jsbin because I want to support older versions of IE.
+
+## Don't forget your mobile users
+
+For jsbin, I [disable a lot of CodeMirror](https://github.com/remy/jsbin/blob/master/public/js/editors/mobileCodeMirror.js)'s functionality when the user visits using a mobile device (UA sniffed - which is bad I know).
+
+I'm not sure this is a best practise, but I've seen real users wanting to use jsbin with their iPad. It's something you should consider.
+
+## Reporting abuse
+
+Abuse will occur as some point in a paste bin with a rendered output. It's a matter of time. Although I'd love to say the "community" will come to your rescue, it'll likely be some authority that asks to shutdown your service (or hopefully just those urls).
+
+Give your users a way to report this abuse (even if your users end up being the Police). 
+
+jsbin *had* a report abuse button, but users kept mistaking this (*somehow*) for a register button(!!). So it's now just "send feedback" in the help menu.
+
+CodePen includes a "Report Abuse" in the footer of all their previews.
+
+## How to embed in blogs
+
+Obviously via an iframe - but iframes have issues in sizing correctly under narrow viewports. For an example of this, see [this example of jsbin](http://remysharp.com/2013/01/14/cors-isnt-just-for-xhr/) in my blog on a mobile phone. The viewport is set to `width=device-width` but the iframe forces the width of the page to 600px+.
+
+I've yet to find a solution to this (perhaps jsfiddle or codepen have solved this?).
+
+## Escaping user content for your database
+
+To make sure quotes and slashes are saved and restored correctly.
+
+## URL schema
+
+Think long and hard about your url schema before you release. jsbin is in the odd position where usernames appear in the same place as bin urls because they weren't considered up front.
+
+## Keyboard shortcuts
+
+Make use of these. You're building an app, so give it first class shortcuts, in particular ctrl/cmd+s for saving.
+
+However, it's bad practise to override native browser functionality like new tab, closing tabs, etc.
+
+jsbin has a ban list based on Rodney Rehn's blog post on [reclaiming your keyboard shortcuts](http://blog.rodneyrehm.de/archives/23-Reclaim-Your-Keyboard-Shortcuts-in-Firefox.html). Since jsbin uses CodeMirror, it nukes those untouchable keyboard shortcuts with the following:
+
+```
+delete CodeMirror.keyMap['default']['Cmd-L'];
+delete CodeMirror.keyMap['default']['Cmd-T'];
+delete CodeMirror.keyMap['default']['Cmd-W'];
+delete CodeMirror.keyMap['default']['Cmd-J'];
+delete CodeMirror.keyMap['default']['Cmd-R'];
+```
