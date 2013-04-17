@@ -8,7 +8,7 @@ For now, here's a brain dump of items I'd like to flesh out (and more to come):
 
 * jsfiddle get around this by having the server deliver their iframe.
 * Currently jsbin is vulnerable to this kind of scripting.
-* CodePen get around this with two iframes (I think explained in issue [#555](https://github.com/remy/jsbin/issues/555)).
+* CodePen gets around this with two iframes (I think explained in issue [#555](https://github.com/remy/jsbin/issues/555)). We also are starting to make use of the `sandbox` attribute for iframes which can prevent top location redirects.
 
 ## Live dynamic generated iframe needs blocking code removed
 
@@ -63,6 +63,8 @@ For jsbin, I [disable a lot of CodeMirror](https://github.com/remy/jsbin/blob/ma
 
 I'm not sure this is a best practise, but I've seen real users wanting to use jsbin with their iPad. It's something you should consider.
 
+CodeMirror has/had [an iOS issue](https://github.com/marijnh/CodeMirror/issues/1287) where if you create an editor from a `&lt;textarea>` and that textarea had `border: 0;` it will prevent the keyboard from opening, so watch out for that.
+
 ## Reporting abuse
 
 Abuse will occur as some point in a paste bin with a rendered output. It's a matter of time. Although I'd love to say the "community" will come to your rescue, it'll likely be some authority that asks to shutdown your service (or hopefully just those urls).
@@ -71,13 +73,15 @@ Give your users a way to report this abuse (even if your users end up being the 
 
 jsbin *had* a report abuse button, but users kept mistaking this (*somehow*) for a register button(!!). So it's now just "send feedback" in the help menu.
 
-CodePen includes a "Report Abuse" in the footer of all their previews.
+CodePen: We include a "Report Abuse" link the footer of all their Full Page previews.
 
 ## How to embed in blogs
 
 Obviously via an iframe - but iframes have issues in sizing correctly under narrow viewports. For an example of this, see [this example of jsbin](http://remysharp.com/2013/01/14/cors-isnt-just-for-xhr/) in my blog on a mobile phone. The viewport is set to `width=device-width` but the iframe forces the width of the page to 600px+.
 
-I've yet to find a solution to this (perhaps jsfiddle or codepen have solved this?).
+I've yet to find a solution to this (perhaps jsfiddle have solved this?).
+
+CodePen: We have this issue as well. ([screenshot](http://cl.ly/ON4P)) ([example](http://css-tricks.com/CodePen/embed.html)). We also double-iframe here as the final result is iframed within the embed iframe - which causes scrolling issues. Working on it!
 
 ## Escaping user content for your database
 
@@ -102,6 +106,8 @@ delete CodeMirror.keyMap['default']['Cmd-W'];
 delete CodeMirror.keyMap['default']['Cmd-J'];
 delete CodeMirror.keyMap['default']['Cmd-R'];
 ```
+
+CodePen: we can attest to not wanting to override native browser keyboard shortcuts. We originally had Cmd-1,2,3 do special editor expanding things, which overwrote tab switching, which was not appreciated. Because these apps are so editor-focused, we're in a postion where we pretty much have to use modifier keys. Option (by itself) isn't a good choice because it is used to create special characters. Cmd has a lot of "taken" keys. Cmd+Shift is good, but still has some taken keys (e.g. 3&4 do screenshots on Macs). 
 
 ## Log in method
 
