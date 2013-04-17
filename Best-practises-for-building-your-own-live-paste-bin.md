@@ -49,7 +49,7 @@ win.onfocus = function (event) {
 
 ## Powerful editor
 
-jsbin, codepen and jsfiddle use [CodeMirror](http://codemirror.net]. 
+jsbin, codepen and jsfiddle use [CodeMirror](http://codemirror.net). 
 
 I've seen [Ace](http://ajaxorg.github.io/ace/) being used (but forget where). Personally, I don't use Ace in jsbin because I want to support older versions of IE.
 
