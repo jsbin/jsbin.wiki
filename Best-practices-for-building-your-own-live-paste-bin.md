@@ -9,6 +9,7 @@ For now, here's a brain dump of items I'd like to flesh out (and more to come):
 * jsfiddle get around this by having the server deliver their iframe.
 * Currently jsbin is vulnerable to this kind of scripting.
 * CodePen gets around this with two iframes (I think explained in issue [#555](https://github.com/remy/jsbin/issues/555)). We also are starting to make use of the `sandbox` attribute for iframes which can prevent top location redirects.
+* Dabblet uses the Cross-Window messaging API and a different subdomain
 
 ## Live dynamic generated iframe needs blocking code removed
 
@@ -23,6 +24,8 @@ Remove the following from the JavaScript:
 jsbin tops and tails the user's code by setting these functions to `noop` and then once the document has rendered, it [restores them](https://github.com/remy/jsbin/blob/master/public/js/render/live.js#L5).
 
 This allows alerts to run during run-time of the iframe, but not during live rendering, which allows the user to keep typing.
+
+Dabblet requires the user to click a button or use a keyboard shortcut to run the JS (HTML & CSS update automatically) so this is not needed.
 
 ## Keep focus on editor during live rendering
 
@@ -108,6 +111,8 @@ delete CodeMirror.keyMap['default']['Cmd-R'];
 ```
 
 CodePen: we can attest to not wanting to override native browser keyboard shortcuts. We originally had Cmd-1,2,3 do special editor expanding things, which overwrote tab switching, which was not appreciated. Because these apps are so editor-focused, we're in a postion where we pretty much have to use modifier keys. Option (by itself) isn't a good choice because it is used to create special characters. Cmd has a lot of "taken" keys. Cmd+Shift is good, but still has some taken keys (e.g. 3&4 do screenshots on Macs). 
+
+Dabblet overrides Cmd+1,2,3 etc, but in a smart way: When you’re already on that tab, they trigger the default browser functionality. Best of both worlds.
 
 ## Log in method
 
