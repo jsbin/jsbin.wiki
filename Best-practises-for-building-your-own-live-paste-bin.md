@@ -63,7 +63,7 @@ For jsbin, I [disable a lot of CodeMirror](https://github.com/remy/jsbin/blob/ma
 
 I'm not sure this is a best practise, but I've seen real users wanting to use jsbin with their iPad. It's something you should consider.
 
-CodeMirror has/had [an iOS issue](https://github.com/marijnh/CodeMirror/issues/1287) where if you create an editor from a `&lt;textarea>` and that textarea had `border: 0;` it will prevent the keyboard from opening, so watch out for that.
+CodeMirror has/had [an iOS issue](https://github.com/marijnh/CodeMirror/issues/1287) where if you create an editor from a `<textarea>` and that textarea had `border: 0;` it will prevent the keyboard from opening, so watch out for that.
 
 ## Reporting abuse
 
