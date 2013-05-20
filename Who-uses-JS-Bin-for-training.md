@@ -4,3 +4,4 @@ Please add your company and/or training course if you use JS Bin during that tra
 * [The Node Firm](http://thenodefirm.com) - JavaScript Intro training
 * [Freeformers](http://freeformers.com) - HTML/ CSS/ Javascript/ APIs / Bootstrap & more!
 * [Jim Webb](http://snacksize.com) - HTML & CSS training
+* [Learn To Program.TV](http://learntoprogram.tv) Train to become a software developer online, anytime.
