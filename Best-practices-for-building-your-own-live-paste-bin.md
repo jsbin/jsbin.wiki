@@ -7,7 +7,7 @@ For now, here's a brain dump of items I'd like to flesh out (and more to come):
 ## XSS from dynamically generated iframe to top level application
 
 * jsfiddle get around this by having the server deliver their iframe.
-* Currently jsbin is vulnerable to this kind of scripting.
+* jsbin now has a "proxy runner" on a different domain (run.jsbin.com) that accepts `postMessage` commands. The inner frame generates the dynamic iframe and allows only a specific subset of commands to run. It also uses the `sandbox` attribute with all values set excet the `allow-top-navigation` to prevent navigating jsbin.com
 * CodePen gets around this with two iframes (I think explained in issue [#555](https://github.com/remy/jsbin/issues/555)). We also are starting to make use of the `sandbox` attribute for iframes which can prevent top location redirects.
 * Dabblet uses the Cross-Window messaging API and a different subdomain
 
