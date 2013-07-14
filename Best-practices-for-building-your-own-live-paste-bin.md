@@ -27,6 +27,15 @@ This allows alerts to run during run-time of the iframe, but not during live ren
 
 Dabblet requires the user to click a button or use a keyboard shortcut to run the JS (HTML & CSS update automatically) so this is not needed.
 
+## Dealing with run-away code
+
+By run-away code, this could mean infinite loops, recursion or intense processing inside of `setInterval` or `requestAnimationFrame`.
+
+* jsbin has code to (try to) prevent infinite loops occurring in the live render. It rewrites for, while and do loops with a counter check. If the counter hits 100,000, then it exits the loop sending a warning on the console (to be added to the editor UI). Obviously not perfect, but more people are affected by accidentally while loops while typing that you'd think! Note that recursive functions are not protected.
+* codepen has a kill on `setInterval` and rAF requests on the homepage (RS: unsure if codepen also has this on the full pens). After a few seconds, all callbacks to `setInterval` and rAF are noop'ed (which is why you'll see animations halt on their homepage).
+
+More can be done to protect the editor from hanging.
+
 ## Keep focus on editor during live rendering
 
 This is a snippet used where `win` is the `iframe.contentWindow`. If the window receives focus that isn't from the mouse (i.e. because of an autofocusing element or JavaScript), then the window cancels the event. This is important as it leaves the user's focus on the editor as they're coding and allows the iframe to keep refreshing in real-time.
