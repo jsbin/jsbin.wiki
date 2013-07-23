@@ -6,3 +6,4 @@ Please add your company and/or training course if you use JS Bin during that tra
 * [Jim Webb](http://snacksize.com) - HTML & CSS training
 * [Learn To Program.TV](http://learntoprogram.tv) Train to become a software developer online, anytime.
 * [Stefan Baumgartner](http://fettblog.eu) - Frontend development course at the [University of Applied Sciences Hagenberg](http://www.fh-hagenberg.at)
+* [Livetyping](http://livetyping.capcloud.com) - screencast course (paid) that teaches UX designers how to prototype in HTML, CSS, and Javascript. (Uses both jsbin.com and a local installation.)
