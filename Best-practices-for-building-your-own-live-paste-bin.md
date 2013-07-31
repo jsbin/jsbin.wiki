@@ -125,7 +125,7 @@ Dabblet overrides Cmd+1,2,3 etc, but in a smart way: When you’re already on th
 
 ## Log in method
 
-Consider your audience. It's likely they're programmers, so github auth seems like a very sensible idea (dabblet and codepen make use of this, jsbin has it on the roadmap).
+Consider your audience. It's likely they're programmers, so github auth seems like a very sensible idea (dabblet, codepen and jsbin make use of this).
 
 For jsbin it is important that github (or twitter) wasn't a prerequisite to allow for school students to easily log in.
 
