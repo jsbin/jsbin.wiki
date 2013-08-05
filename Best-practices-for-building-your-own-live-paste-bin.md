@@ -8,7 +8,7 @@ For now, here's a brain dump of items I'd like to flesh out (and more to come):
 
 * jsfiddle get around this by having the server deliver their iframe.
 * jsbin now has a "proxy runner" on a different domain (run.jsbin.com) that accepts `postMessage` commands. The inner frame generates the dynamic iframe and allows only a specific subset of commands to run. It also uses the `sandbox` attribute with all values set excet the `allow-top-navigation` to prevent navigating jsbin.com
-* CodePen gets around this with two iframes (I think explained in issue [#555](https://github.com/remy/jsbin/issues/555)). We also are starting to make use of the `sandbox` attribute for iframes which can prevent top location redirects.
+* CodePen's first line of defense is serving the IFrame on another sub domain (http://s.codepen.io). The second line of defense is the sandbox attribute which prevents access to the top level window. We give the sandbox attribute the following value 'allow-scripts allow-same-origin allow-pointer-lock'. We're also starting to implement a content security policy for CodePen. It's possibly the only way to ensure XSS attacks are stopped (at least for modern browsers).
 * Dabblet uses the Cross-Window messaging API and a different subdomain
 
 ## Live dynamic generated iframe needs blocking code removed
@@ -26,6 +26,14 @@ jsbin tops and tails the user's code by setting these functions to `noop` and th
 This allows alerts to run during run-time of the iframe, but not during live rendering, which allows the user to keep typing.
 
 Dabblet requires the user to click a button or use a keyboard shortcut to run the JS (HTML & CSS update automatically) so this is not needed.
+
+CodePen removes those same Javascript functions. We also detect if the sandbox attribute is supported. We'll err on breaking a working example if a visitor is using an old browser. If the sandbox attribute is not supported we strip the following values from Javascript.
+
+- .location
+- top.
+- location.replace
+- .submit
+- fromCharCode
 
 ## Dealing with run-away code
 
@@ -85,7 +93,7 @@ Give your users a way to report this abuse (even if your users end up being the 
 
 jsbin *had* a report abuse button, but users kept mistaking this (*somehow*) for a register button(!!). So it's now just "send feedback" in the help menu.
 
-CodePen: We include a "Report Abuse" link the footer of all their Full Page previews.
+CodePen: We include a "Report Abuse" link in the footer of all Full Page previews. It's very important that you IFrame the full page view and service it on another domain like in the editor. If a malicious user shares the full page URL they'll be able to steal the visitor's session on your domain.
 
 ## How to embed in blogs
 
@@ -136,3 +144,5 @@ For jsbin it is important that github (or twitter) wasn't a prerequisite to allo
 Dabblet: reapplies the HTML each time (which could cause artefacts, but is rare) [source](https://twitter.com/dabblet/status/324516899935371264)
 
 jsbin: creates a second iframe under the existing one, and once rendered, removes the first iframe (like a buffering of iframes). The reason the iframe is destroyed is to ensure the JavaScript is removed from memory - ie. a while loop could be killing the browser.
+
+codepen: we do the same as jsbin. recreating the iframe every time also makes the onload functions call reliable while a user is editing their Pen.
