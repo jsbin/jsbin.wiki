@@ -8,4 +8,4 @@ Please add your company and/or training course if you use JS Bin during that tra
 * [Stefan Baumgartner](http://fettblog.eu) - Frontend development course at the [University of Applied Sciences Hagenberg](http://www.fh-hagenberg.at)
 * [Livetyping](http://livetyping.capcloud.com) - screencast course (paid) that teaches UX designers how to prototype in HTML, CSS, and Javascript. (Uses both jsbin.com and a local installation.)
 * [Aquent Gymnasium](http://gymnasium.aquent.com) - Free classes on digital topics
-* [Tennessee Tech University](http://tntech.edu) - Introduction to Web Design, Dynamic Sites. Using public site
+* [Tennessee Tech University](http://tntech.edu) - WEBD1500 Introduction to Web Design, WEBD2300 Dynamic Sites. Using public site
