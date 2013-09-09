@@ -1,11 +1,12 @@
 Please add your company and/or training course if you use JS Bin during that training. Please also indicate whether you have your own installation of JS Bin (otherwise we'll assume you use the public site).
 
-* [Left Logic](http://leftlogic.com/training) - Mobile & HTML5 training
-* [The Node Firm](http://thenodefirm.com) - JavaScript Intro training
+* [Aquent Gymnasium](http://gymnasium.aquent.com) - Free classes on digital topics
 * [Freeformers](http://freeformers.com) - HTML/ CSS/ Javascript/ APIs / Bootstrap & more!
 * [Jim Webb](http://snacksize.com) - HTML & CSS training
 * [Learn To Program.TV](http://learntoprogram.tv) Train to become a software developer online, anytime.
-* [Stefan Baumgartner](http://fettblog.eu) - Frontend development course at the [University of Applied Sciences Hagenberg](http://www.fh-hagenberg.at)
+* [Left Logic](http://leftlogic.com/training) - Mobile & HTML5 training
 * [Livetyping](http://livetyping.capcloud.com) - screencast course (paid) that teaches UX designers how to prototype in HTML, CSS, and Javascript. (Uses both jsbin.com and a local installation.)
-* [Aquent Gymnasium](http://gymnasium.aquent.com) - Free classes on digital topics
+* [SharePoint Experience](http://sharepointexperience.com) - SharePoint training for web developers and designers. We encourage students to prototype all their custom views using our hosted jsbin.
+* [Stefan Baumgartner](http://fettblog.eu) - Frontend development course at the [University of Applied Sciences Hagenberg](http://www.fh-hagenberg.at)
 * [Tennessee Tech University](http://tntech.edu) - WEBD1500 Introduction to Web Design, WEBD 2300 Dynamic Sites. Using public site
+* [The Node Firm](http://thenodefirm.com) - JavaScript Intro training
