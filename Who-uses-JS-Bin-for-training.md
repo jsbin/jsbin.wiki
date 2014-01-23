@@ -10,3 +10,4 @@ Please add your company and/or training course if you use JS Bin during that tra
 * [Stefan Baumgartner](http://fettblog.eu) - Frontend development course at the [University of Applied Sciences Hagenberg](http://www.fh-hagenberg.at)
 * [Tennessee Tech University](http://tntech.edu) - WEBD1500 Introduction to Web Design, WEBD 2300 Dynamic Sites. Using public site
 * [The Node Firm](http://thenodefirm.com) - JavaScript Intro training
+* [University of Gloucestershire](http://insight.glos.ac.uk/faculties/mat/Pages/default.aspx) - Introductory modules in HTML, CSS & JavaScript for media students at levels 4 & 5 (1st and 2nd years). Module codes: MD4903 & MD5903
