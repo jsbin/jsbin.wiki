@@ -3,3 +3,4 @@ Please add your name (or company) if you have your own local copy of JS Bin. It'
 * [remy](http://github.com/remy) - for testing and developing features in JS Bin
 * [pulsation](http://github.com/pulsation) - for offline use
 * [shaundunne](http://github.com/shaundunne) - for offline use
+* [Infield Digital](https://www.infielddigital.com/) - for implementing company-specific features and recruiting
