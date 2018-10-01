@@ -1,1 +1,1 @@
-ggffd
+\[Deprecated\] Please see [Best practices for building your own live paste bin](https://github.com/jsbin/jsbin/wiki/Best-practices-for-building-your-own-live-paste-bin).
