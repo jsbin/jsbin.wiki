@@ -21,7 +21,7 @@ Remove the following from the JavaScript:
 - print
 - open
 
-jsbin tops and tails the user's code by setting these functions to `noop` and then once the document has rendered, it [restores them](https://github.com/remy/jsbin/blob/master/public/js/render/live.js#L5).
+jsbin tops and tails the user's code by setting these functions to `noop` and then once the document has rendered, it [restores them](https://github.com/jsbin/jsbin/blob/94875bf6ef2244e021c17594a2ade302bef9a5c2/public/js/runner/processor.js#L10).
 
 This allows alerts to run during run-time of the iframe, but not during live rendering, which allows the user to keep typing.
 
